@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #090a0f;
+    --bg-surface: #12141c;
+    --bg-card: #161924;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    background-color: #090a0f;
+    color: #f3f4f6;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    /* Ultra smooth rendering */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Refined, smooth scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #090a0f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1f2330;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #32374b;
+  }
+}
+
+/* Hide scrollbar for carousel rails while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom thin scrollbar for notification panel & dropdowns */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Tailwind v4 doesn't ship line-clamp by default; this polyfill is safe */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* High Performance Solid / Low-Cost Blur Styles to Prevent Scroll Lag */
+.glass-panel {
+  background: rgba(14, 16, 24, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+  background: rgba(9, 10, 15, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-bottom-nav {
+  background: rgba(10, 12, 18, 0.97);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Elegant skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #11131c 25%, #191c28 50%, #11131c 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+/* Range input styling for video scrubber and volume */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type=range]:focus {
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease;
+}
+
+/* Cinema 404 Animations */
+@keyframes filmReelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes clapperTopSnap {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20%, 30% {
+    transform: rotate(-18deg);
+  }
+  35% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  45% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes laserRayPulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes dubWave {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 18px;
+  }
+}
+
+.animate-reel-spin {
+  animation: filmReelSpin 10s linear infinite;
+}
+
+.animate-clapper-top {
+  animation: clapperTopSnap 4s ease-in-out infinite;
+  transform-origin: bottom left;
+}
+
+.animate-laser-pulse {
+  animation: laserRayPulse 3s ease-in-out infinite;
+}
+
+.animate-dub-wave-1 {
+  animation: dubWave 1s ease-in-out infinite;
+}
+.animate-dub-wave-2 {
+  animation: dubWave 1s ease-in-out infinite 0.2s;
+}
+.animate-dub-wave-3 {
+  animation: dubWave 1s ease-in-out infinite 0.4s;
+}
+.animate-dub-wave-4 {
+  animation: dubWave 1s ease-in-out infinite 0.1s;
+}
+.animate-dub-wave-5 {
+  animation: dubWave 1s ease-in-out infinite 0.3s;
+}
+
+
+
+/* Live Announcement Bar — seamless infinite marquee (left -> right, ~25s per lap, pauses on hover) */
+.dbx-marquee-viewport {
+  overflow: hidden;
+}
+.dbx-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dbx-marquee 25s linear infinite;
+  will-change: transform;
+}
+.dbx-marquee-viewport:hover .dbx-marquee-track {
+  animation-play-state: paused;
+}
+.dbx-marquee-item {
+  flex-shrink: 0;
+  min-width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-right: 2.5rem;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+@keyframes dbx-marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
